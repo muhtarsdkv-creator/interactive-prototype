@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивті прототип — 4 бет</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- 1-ЭКРАН: Басты бет -->
+    <section id="screen-home" class="screen active">
+      <header class="top-bar">
+        <button id="open-menu-btn" class="icon-btn" type="button">☰ Мәзір</button>
+        <h1>Басты бет</h1>
+        <span class="badge">Home</span>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <h2>Қош келдіңіз!</h2>
+          <p>Бұл бөлім суреттегі «Басты бет» экранының үлгісі. Төмендегі батырмалар арқылы басқа беттерге өтуге болады.</p>
+          <button class="primary-btn go-screen" data-target="screen-menu" type="button">
+            «Мәзір» экранына өту
+          </button>
+        </div>
+
+        <div class="card">
+          <h3>Біз туралы</h3>
+          <p>Қысқаша ақпарат немесе жаңалықтарды осы жерге жазуға болады.</p>
+          <button class="secondary-btn go-screen" data-target="screen-detail" type="button">
+            Толығырақ оқу →
+          </button>
+        </div>
+      </main>
+
+      <footer class="bottom-nav">
+        <button class="nav-btn active go-screen" data-target="screen-home" type="button">Басты бет</button>
+        <button class="nav-btn go-screen" data-target="screen-menu" type="button">Мәзір</button>
+        <button class="nav-btn go-screen" data-target="screen-contact" type="button">Байланыс</button>
+      </footer>
+    </section>
+
+    <!-- 2-ЭКРАН: Мәзір (тігінен айналады, төменгі панель бекітілген) -->
+    <section id="screen-menu" class="screen">
+      <header class="top-bar">
+        <button class="icon-btn back-btn" type="button">← Артқа</button>
+        <h1>Мәзір</h1>
+        <button id="open-overlay-btn" class="icon-btn" type="button">☰</button>
+      </header>
+
+      <main class="content scrollable-list">
+        <p class="hint">Экранды төмен қарай айналдырып көріңіз — төменгі панель орнында тұрады.</p>
+        <div class="card click-card go-screen" data-target="screen-detail">1. Бешбармақ (Толығырақ →)</div>
+        <div class="card click-card go-screen" data-target="screen-detail">2. Қуырдақ (Толығырақ →)</div>
+        <div class="card click-card go-screen" data-target="screen-detail">3. Манты (Толығырақ →)</div>
+        <div class="card">4. Шашлык</div>
+        <div class="card">5. Плов</div>
+        <div class="card">6. Стейк</div>
+        <div class="card">7. Донер</div>
+        <div class="card">8. Шырын</div>
+      </main>
+
+      <footer class="bottom-nav fixed-panel">
+        <button class="nav-btn go-screen" data-target="screen-home" type="button">Басты бет</button>
+        <button class="nav-btn active go-screen" data-target="screen-menu" type="button">Мәзір</button>
+        <button class="nav-btn go-screen" data-target="screen-contact" type="button">Байланыс</button>
+      </footer>
+    </section>
+
+    <!-- 3-ЭКРАН: Толығырақ -->
+    <section id="screen-detail" class="screen">
+      <header class="top-bar">
+        <button class="icon-btn back-btn" type="button">← Артқа</button>
+        <h1>Толығырақ</h1>
+        <span class="badge">Info</span>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <h2>Бөлім туралы ақпарат</h2>
+          <p>Бұл бет «Басты бет» немесе «Мәзір» экранындағы карточканы басқанда ашылады.</p>
+          <p>Жоғарыдағы «← Артқа» батырмасы алдыңғы экранға (Previous Artboard) қайтарады.</p>
+          <button class="primary-btn go-screen" data-target="screen-contact" type="button">
+            Байланыс бетіне өту
+          </button>
+        </div>
+      </main>
+
+      <footer class="bottom-nav fixed-panel">
+        <button class="nav-btn go-screen" data-target="screen-home" type="button">Басты бет</button>
+        <button class="nav-btn go-screen" data-target="screen-menu" type="button">Мәзір</button>
+        <button class="nav-btn go-screen" data-target="screen-contact" type="button">Байланыс</button>
+      </footer>
+    </section>
+
+    <!-- 4-ЭКРАН: Байланыс -->
+    <section id="screen-contact" class="screen">
+      <header class="top-bar">
+        <button class="icon-btn back-btn" type="button">← Артқа</button>
+        <h1>Байланыс</h1>
+        <span class="badge">Contact</span>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <h2>Бізбен байланысу</h2>
+          <p>Телефон: +7 (778) 938 4822</p>
+          <p>Email: muhtar.sdkv.09</p>
+          <p>Мекенжай: Тараз қаласы</p>
+        </div>
+
+        <div class="card">
+          <h3>Хабарлама қалдыру</h3>
+          <input class="input-field" type="text" placeholder="Атыңыз" />
+          <textarea class="input-field" rows="3" placeholder="Хабарлама..."></textarea>
+          <button class="primary-btn go-screen" data-target="screen-home" type="button">
+            Жіберу (Басты бетке)
+          </button>
+        </div>
+      </main>
+
+      <footer class="bottom-nav fixed-panel">
+        <button class="nav-btn go-screen" data-target="screen-home" type="button">Басты бет</button>
+        <button class="nav-btn go-screen" data-target="screen-menu" type="button">Мәзір</button>
+        <button class="nav-btn active go-screen" data-target="screen-contact" type="button">Байланыс</button>
+      </footer>
+    </section>
+
+    <!-- ҚАЛҚЫМАЛЫ МӘЗІР (Overlay) -->
+    <div id="menu-overlay" class="overlay hidden" aria-hidden="true">
+      <div class="overlay-backdrop" id="close-overlay-backdrop"></div>
+      <aside class="overlay-panel">
+        <div class="overlay-header">
+          <h2>Шағын мәзір</h2>
+          <button id="close-overlay-btn" class="icon-btn" type="button">✕</button>
+        </div>
+        <ul class="overlay-links">
+          <li><button class="overlay-item go-screen" data-target="screen-home" type="button">Басты бет</button></li>
+          <li><button class="overlay-item go-screen" data-target="screen-menu" type="button">Мәзір экраны</button></li>
+          <li><button class="overlay-item go-screen" data-target="screen-detail" type="button">Толығырақ</button></li>
+          <li><button class="overlay-item go-screen" data-target="screen-contact" type="button">Байланыс</button></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
